@@ -25,10 +25,10 @@ from a URL and paste one of these links. The exact button label may differ betwe
 option that asks for a link to a `.js` file.
 
 ```
-https://raw.githubusercontent.com/BiscuitStirving/ei-theories/theories-v1/theories/Spirograph.js
-https://raw.githubusercontent.com/BiscuitStirving/ei-theories/theories-v1/theories/FourierEpicycles.js
-https://raw.githubusercontent.com/BiscuitStirving/ei-theories/theories-v1/theories/AttractorZoo.js
-https://raw.githubusercontent.com/BiscuitStirving/ei-theories/theories-v1/theories/DoublePendulum.js
+https://raw.githubusercontent.com/BiscuitStirving/ei-theories/main/theories/Spirograph.js
+https://raw.githubusercontent.com/BiscuitStirving/ei-theories/main/theories/FourierEpicycles.js
+https://raw.githubusercontent.com/BiscuitStirving/ei-theories/main/theories/AttractorZoo.js
+https://raw.githubusercontent.com/BiscuitStirving/ei-theories/main/theories/DoublePendulum.js
 ```
 
 Alternatively, use the desktop Theory SDK's live link: point it at a file in `theories/`, then connect from the game.
