@@ -65,11 +65,11 @@ weeks, too few for the bandit to tell close arms apart. Most of the gain comes f
 ## The hidden word
 
 In Fourier Epicycles, once you own 42 circles, a bonus stage appears after your last shape. There the
-circles spell **TAU**, legible at exactly n = 42 (Don't Panic). The stage is cosmetic: income keeps using your
-best shape. To spell something else, change `var WORD = "TAU";` in `src/FourierEpicycles.js`; the letters
-T A U H I E L O Y W are defined. Then run `node build.js`.
+circles spell **SAHARA**, readable at n = 42 (Don't Panic) and crisp by n = 52. The stage is cosmetic: income keeps using your
+best shape. To spell something else, change `var WORD = "SAHARA";` in `src/FourierEpicycles.js`; the letters
+A E H I L O R S T U W Y are defined; longer words need more circles to read cleanly. Then run `node build.js`.
 
-![TAU at n = 10, 25, 42, 63](docs/word-tau.png)
+![SAHARA at n = 25, 42, 64](docs/word-sahara.png)
 
 ## Development
 

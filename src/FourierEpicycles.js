@@ -26,7 +26,7 @@ var milestoneExponents = [10, 18, 25, 31, 36, 40, 44, 47, 50, 53, 56];
 
 // ------------------------------------------------------------------ shapes and their spectra
 var N = 256;
-var WORD = "TAU";       // the word spelled out at exactly n = WORD_N circles
+var WORD = "SAHARA";       // the word spelled out at exactly n = WORD_N circles
 var WORD_N = 42;
 var WORD_INDEX = 5;     // spectra[5] is the word
 var wordMode = false;
@@ -73,7 +73,9 @@ var letterStrokes = {
     "L": [0, [[0, 0], [0, 1], [0, 0], [0.6, 0], [0, 0]]],
     "O": [0.3, [[0.3, 0], [0.6, 0], [0.6, 1], [0, 1], [0, 0], [0.3, 0]]],
     "Y": [0.3, [[0.3, 0], [0.3, 0.5], [0, 1], [0.3, 0.5], [0.6, 1], [0.3, 0.5], [0.3, 0]]],
-    "W": [0, [[0, 0], [0, 1], [0, 0], [0.3, 0.5], [0.6, 0], [0.6, 1], [0.6, 0], [0.3, 0.5], [0, 0]]]
+    "W": [0, [[0, 0], [0, 1], [0, 0], [0.3, 0.5], [0.6, 0], [0.6, 1], [0.6, 0], [0.3, 0.5], [0, 0]]],
+    "S": [0, [[0, 0], [0.6, 0], [0.6, 0.5], [0, 0.5], [0, 1], [0.6, 1], [0, 1], [0, 0.5], [0.6, 0.5], [0.6, 0], [0, 0]]],
+    "R": [0, [[0, 0], [0, 1], [0.5, 1], [0.6, 0.85], [0.6, 0.65], [0.5, 0.5], [0, 0.5], [0.6, 0], [0, 0.5], [0, 0]]]
 };
 // a word as one closed path; the path closes by running back along the underline
 var wordPath = (w) => {
@@ -276,7 +278,7 @@ var init = () => {
         "You just got Fourier-rolled.\nThe drawing is done, and it is beautiful.",
         () => accExp.level >= 3);
     story(6, "Forty-Two",
-        ["Forty-two circles", "spinning in a careful dance", "and they spell out: TAU"],
+        ["Forty-two circles", "spinning in a careful dance", "they spell Sahara"],
         "The answer to life, the universe and everything\nwas never a number. It was a drawing.\nDon't panic. (Use the stage arrows.)",
         () => wordUnlocked());
 }
@@ -305,6 +307,7 @@ var wordSeen = false;
 
 // ------------------------------------------------------------------ tick
 var tick = (elapsedTime, multiplier) => {
+    if (wordMode && !wordUnlocked()) { wordMode = false; onShapeChanged(); }   // e.g. after a publication resets the circles
     u += animSpeed / 240;
     if (u >= 1) { u -= 1; loopsDrawn += 1; }
 
