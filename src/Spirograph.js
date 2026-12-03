@@ -302,8 +302,10 @@ var armView = ui.createBox({
     anchorX: 0, anchorY: 0.5,
     horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START
 });
-var penView = ui.createBox({
-    widthRequest: 6, heightRequest: 6, cornerRadius: 3, color: penColor,
+// round dots are Frames: Box.cornerRadius needs a CornerRadius object, Frame.cornerRadius takes a number
+var penView = ui.createFrame({
+    widthRequest: 6, heightRequest: 6, cornerRadius: 6 / 2, padding: new Thickness(0), hasShadow: false,
+    backgroundColor: penColor, borderColor: penColor,
     horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START
 });
 

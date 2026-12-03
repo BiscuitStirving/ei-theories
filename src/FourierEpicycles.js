@@ -392,8 +392,10 @@ for (let k = 0; k < SHOWN; ++k)
         borderColor: k == 0 ? Color.TEXT : Color.TEXT_MEDIUM, backgroundColor: Color.TRANSPARENT,
         horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START
     }));
-var penView = ui.createBox({
-    widthRequest: 6, heightRequest: 6, cornerRadius: 3, color: penColor,
+// round dots are Frames: Box.cornerRadius needs a CornerRadius object, Frame.cornerRadius takes a number
+var penView = ui.createFrame({
+    widthRequest: 6, heightRequest: 6, cornerRadius: 6 / 2, padding: new Thickness(0), hasShadow: false,
+    backgroundColor: penColor, borderColor: penColor,
     horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START
 });
 

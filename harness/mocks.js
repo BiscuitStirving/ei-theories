@@ -78,8 +78,27 @@ class Vector3 {
 const enumOf = (names) => Object.fromEntries(names.map((n) => [n, { name: n, toString: () => n }]));
 const viewMethods = ["fadeTo", "relScaleTo", "scaleTo", "scaleXTo", "scaleYTo", "relRotateTo", "rotateTo", "rotateXTo", "rotateYTo", "translateTo"];
 
+// Property types the game enforces (it rejects e.g. a number for Box.cornerRadius).
+// A function value is always allowed: the game treats it as a binding.
+function checkProp(type, key, val, sandboxRef) {
+  if (typeof val === "function" || val === undefined) return;
+  const S = sandboxRef.s;
+  const isColor = (v) => v && typeof v === "object" && (v.__color || "r" in v || "hex" in v || "name" in v);
+  const fail = (exp) => { throw new Error(`Invalid type for '${key}' on ${type}. Expected: ${exp}, Actual: ${typeof val === "object" ? (val && val.constructor && val.constructor.name) : typeof val}`); };
+  if (key === "cornerRadius") {
+    if (type === "Box") { if (!(S && val instanceof S.CornerRadius)) fail("CornerRadius"); }
+    else if (typeof val !== "number") fail("number");
+  }
+  if ((key === "margin" || key === "padding") && !(S && val instanceof S.Thickness)) fail("Thickness");
+  if (["color", "backgroundColor", "borderColor", "textColor", "onColor", "thumbColor"].includes(key) && !isColor(val)) fail("Color");
+  if (["widthRequest", "heightRequest", "rotation", "rotationX", "rotationY", "translationX", "translationY", "scale", "opacity", "anchorX", "anchorY", "fontSize", "row", "column"].includes(key) && typeof val !== "number") fail("number");
+  if (["widthRequest", "heightRequest"].includes(key) && !isFinite(val)) fail("finite number");
+}
+const sandboxRefGlobal = { s: null };
+
 function makeUI(registry) {
   const create = (type) => (params) => {
+    for (const k of Object.keys(params || {})) checkProp(type, k, params[k], sandboxRefGlobal);
     const v = { __type: type, width: 100, height: 100, x: 0, y: 0, opacity: 1, rotation: 0, translationX: 0, translationY: 0, scale: 1, isVisible: true, children: [] };
     Object.assign(v, params || {});
     v.__anims = 0;
@@ -93,7 +112,8 @@ function makeUI(registry) {
     };
     if (type === "Popup") { v.show = () => { registry.popups.push(v); }; v.hide = () => {}; }
     registry.views.push(v);
-    return v;
+    // later assignments (view.cornerRadius = ...) are checked too
+    return new Proxy(v, { set(o, k, val) { if (typeof k === "string" && !k.startsWith("__")) checkProp(type, k, val, sandboxRefGlobal); o[k] = val; return true; } });
   };
   const ui = { screenWidth: 400, screenHeight: 800, screenDensity: 2, realScreenWidth: 800, realScreenHeight: 1600,
     showCustomTheoryAchievements() {}, showCustomTheoryStory() {} };
@@ -222,6 +242,7 @@ function loadTheory(file, opts = {}) {
     Math, console,
   };
   for (const k of Object.keys(sandbox.TouchType)) sandbox.TouchType[k].isReleased = () => k.endsWith("RELEASED");
+  sandboxRefGlobal.s = sandbox;
   const ctx = vm.createContext(sandbox);
   patchNumber(vm.runInContext("Number", ctx));
   const src = fs.readFileSync(file, "utf8");

@@ -250,7 +250,8 @@ var px0 = S / 2, py0 = S / 2;
 var bobColor = Color.fromHex("#ffb74d");
 var bob2Color = Color.fromHex("#e57373");
 var mkArm = () => ui.createBox({ widthRequest: 2, heightRequest: L, color: Color.TEXT_MEDIUM, anchorX: 0.5, anchorY: 0, horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START });
-var mkBob = (c, d) => ui.createBox({ widthRequest: d, heightRequest: d, cornerRadius: d / 2, color: c, horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START });
+// round bobs are Frames: Box.cornerRadius needs a CornerRadius object, Frame.cornerRadius takes a number
+var mkBob = (c, d) => ui.createFrame({ widthRequest: d, heightRequest: d, cornerRadius: d / 2, padding: new Thickness(0), hasShadow: false, backgroundColor: c, borderColor: c, horizontalOptions: LayoutOptions.START, verticalOptions: LayoutOptions.START });
 var arm1 = mkArm(), arm2 = mkArm();
 var pivot = mkBob(Color.TEXT, 4);
 var bob1 = mkBob(bobColor, 9), bob2 = mkBob(bob2Color, 9);
